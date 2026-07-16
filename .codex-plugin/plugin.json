@@ -1,0 +1,18 @@
+{
+  "name": "windows-vless-deployer",
+  "version": "0.1.0",
+  "description": "Deploy and publicly verify a fixed VLESS node on Windows using Xray and Tailscale Funnel.",
+  "author": {
+    "name": "Personal"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Windows Vless Deployer",
+    "shortDescription": "Deploy a fixed Windows VLESS node.",
+    "longDescription": "Installs verified Xray and Tailscale components, creates unique per-PC credentials, enables Funnel, and requires real public-edge validation before producing v2rayNG and Shadowrocket links.",
+    "developerName": "Personal",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Use $deploy-windows-vless to deploy and verify a unique fixed VLESS node on this Windows computer."
+  }
+}

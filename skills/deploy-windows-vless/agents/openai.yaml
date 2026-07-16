@@ -1,0 +1,4 @@
+interface:
+  display_name: "Windows VLESS Deployer"
+  short_description: "Deploy and verify a fixed Windows VLESS node"
+  default_prompt: "Use $deploy-windows-vless to deploy a unique fixed VLESS node on this Windows computer."

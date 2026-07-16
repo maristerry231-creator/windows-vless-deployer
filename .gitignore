@@ -1,0 +1,12 @@
+# Never publish generated node credentials or runtime state
+deployment.json
+config.json
+*.log
+*.err
+*.zip
+outputs/
+work/
+
+# Windows
+Thumbs.db
+Desktop.ini
