@@ -104,6 +104,9 @@ func check(rt, id, secret string) (string, string) {
 		}
 		return "未禁用", "Antigravity 服务可正常访问"
 	}
+	if strings.Contains(low, "scope_insufficient") || strings.Contains(low, "insufficient authentication scopes") {
+		return "无法判断", "该 refresh_token 没有 Antigravity 所需的授权范围（不是 Antigravity 登录得到的 RT）"
+	}
 	if resp.StatusCode == 403 {
 		return "已禁用", fmt.Sprintf("服务拒绝访问 (HTTP 403): %s", cut(text, 300))
 	}

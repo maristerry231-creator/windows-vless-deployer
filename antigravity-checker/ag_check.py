@@ -87,6 +87,8 @@ def check(rt, client_id, client_secret, verbose=False):
             reasons = "; ".join(t.get("reasonMessage") or t.get("reasonCode", "") for t in inel)
             return "已禁用", f"账号不符合 Antigravity 使用资格: {reasons}"
         return "未禁用", "Antigravity 服务可正常访问"
+    if "scope_insufficient" in low or "insufficient authentication scopes" in low:
+        return "无法判断", "该 refresh_token 没有 Antigravity 所需的授权范围（不是 Antigravity 登录得到的 RT）"
     if code == 403 or any(h in low for h in BAN_HINTS):
         return "已禁用", f"服务拒绝访问 (HTTP {code}): {text[:300]}"
     if code == 0:
