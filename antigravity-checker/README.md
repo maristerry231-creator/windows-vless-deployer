@@ -20,3 +20,14 @@ python3 ag_check.py -t "你的refresh_token"
 - `client_id` / `client_secret` 必须是签发这个 refresh_token 的那个 OAuth 客户端。
 - 只做只读请求（刷新 token + `loadCodeAssist`），不会改变账号状态。
 - 只用 Python 标准库，不需要 `pip install`。
+
+## Windows exe 版
+
+直接下载 `AntigravityCheck.exe` 双击运行，按提示依次输入 client_id、client_secret、refresh_token 即可，
+结果显示后按回车退出（输入 y 可继续查下一个）。也可以预先设置环境变量 `AG_CLIENT_ID` / `AG_CLIENT_SECRET` 跳过前两步。
+
+源码在 `exe/`，重新编译：
+
+```bash
+cd exe && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o ../AntigravityCheck.exe .
+```
